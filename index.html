@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Mishra — Full-Stack Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #050f0a;
+      --surface: rgba(10, 28, 19, 0.78);
+      --border: rgba(34, 197, 94, 0.22);
+      --text: #f8fafc;
+      --muted: #a7f3d0;
+      --primary: #22c55e;
+      --secondary: #facc15;
+      --accent: #4ade80;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Animated Aurora / Motion Background */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      animation: float 16s ease-in-out infinite alternate;
+    }
+    .blob-1 { background: #22c55e; top: -120px; left: -120px; }
+    .blob-2 { background: #facc15; bottom: -160px; right: -100px; animation-delay: -5s; }
+    .blob-3 { background: #4ade80; top: 45%; left: 45%; width: 380px; height: 380px; animation-delay: -10s; opacity: 0.18; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 45px) scale(1.15); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Scroll-driven Anime 3-Floor Background */
+    .anime-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: #050f0a;
+    }
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      opacity: 0;
+      transform: scale(1.12);
+      filter: brightness(1.16) contrast(1.08) saturate(1.18);
+      transition: opacity 0.25s linear;
+      will-change: opacity, transform;
+    }
+    .scene-layer.active {
+      opacity: 1;
+      transform: scale(1.12);
+    }
+    .scene-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 60% 45%, rgba(5, 15, 10, 0.04), rgba(5, 15, 10, 0.28) 92%);
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 11, 20, 0.7);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: 2.2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #dcfce7;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: rgba(250, 204, 21, 0.06);
+      transition: all 0.22s ease;
+    }
+    .nav-links a:hover {
+      background: #facc15;
+      color: #1a1500;
+      border-color: #fef08a;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.9);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 84px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 6s linear infinite;
+    }
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+    .typing {
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: 14px;
+      min-height: 2.2rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .role-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #4ade80, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+    .role-badge.switching {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(4px);
+    }
+    .hero p.lead {
+      max-width: 620px;
+      color: var(--muted);
+      margin-top: 16px;
+      font-size: 1rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #03150b;
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.25);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      box-shadow: 0 0 26px rgba(74, 222, 128, 0.85), 0 0 8px rgba(250, 204, 21, 0.45);
+      border-color: #86efac;
+    }
+    .btn-outline {
+      background: rgba(22, 163, 74, 0.12);
+      color: #dcfce7;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: #22c55e;
+      color: #03150b;
+      border-color: #86efac;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.85);
+    }
+    .btn-yellow {
+      background: rgba(250, 204, 21, 0.12);
+      color: #fef08a;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+    }
+    .btn-yellow:hover {
+      background: #facc15;
+      color: #1a1500;
+      border-color: #fef08a;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.85);
+    }
+
+    /* Animated GitHub Profile Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 12, 7, 0.78);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .gh-modal {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(145deg, rgba(10, 32, 20, 0.96), rgba(8, 22, 14, 0.98));
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 0 50px rgba(34, 197, 94, 0.22), 0 0 20px rgba(250, 204, 21, 0.12);
+      transform: translateY(30px) scale(0.92);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .gh-modal {
+      transform: translateY(0) scale(1);
+    }
+    .gh-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .gh-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #facc15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #03150b;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.55);
+    }
+    .gh-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+    .gh-stat {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .gh-stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--secondary);
+    }
+    .gh-stat span { font-size: 0.78rem; color: var(--muted); }
+    .modal-close {
+      float: right;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--secondary); }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 34px;
+      font-size: 0.98rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(5, 15, 10, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      background: rgba(5, 15, 10, 0.26);
+      border-color: rgba(74, 222, 128, 0.78);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), 0 0 22px rgba(34, 197, 94, 0.22);
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .project-card h3 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .project-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 10px 0 16px;
+    }
+    .project-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .project-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: background 0.2s;
+    }
+    .project-links a:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    /* Education & Certs */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <canvas id="particles"></canvas>
+
+  <!-- Japanese Anime-Style Scroll-Driven 3-Floor Looping Video Background -->
+  <div class="anime-stage" aria-hidden="true">
+    <video id="scene1" class="scene-layer active" src="compute.mp4" autoplay loop muted playsinline></video>
+    <video id="scene2" class="scene-layer" src="library.mp4" autoplay loop muted playsinline></video>
+    <video id="scene3" class="scene-layer" src="kitchen.mp4" autoplay loop muted playsinline></video>
+    <div class="scene-vignette"></div>
+  </div>
+
+  <nav>
+    <div class="logo">SHUBHAM &nbsp;&nbsp; UNIVERSE</div>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="badge"><span class="dot"></span> Open to Fresher / Entry-Level Roles</div>
+        <h1>Hi, I'm <span class="gradient-text">Shubham Mishra</span></h1>
+        <div class="typing"><span id="typed-text" class="role-badge">Full-Stack Web Developer</span></div>
+        <p class="lead">
+          Computer Science graduate building responsive full-stack web applications with JavaScript,
+          Node.js, Express.js, MySQL (Sequelize), and clean MVC architecture.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-outline" href="#projects">View Projects →</a>
+          <button class="btn btn-outline" type="button" onclick="openGhModal()">GitHub Profile</button>
+          <a class="btn btn-yellow" href="Shubham_Mishra_Resume.pdf" download="Shubham_Mishra_Resume.pdf">Download Resume</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="skills" class="reveal">
+      <h2 class="section-title">Technical Skills</h2>
+      <p class="section-sub">Core stack and backend engineering fundamentals.</p>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">JavaScript (ES6+)</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Front-End</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Bootstrap 5</span>
+            <span class="tag">Responsive Design</span>
+            <span class="tag">DOM Manipulation</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Back-End &amp; Database</h3>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express.js</span>
+            <span class="tag">Middleware</span>
+            <span class="tag">MVC Architecture</span>
+            <span class="tag">RESTful APIs</span>
+            <span class="tag">CORS</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Joins &amp; GROUP BY</span>
+            <span class="tag">Sequelize ORM</span>
+            <span class="tag">1:N &amp; M:N Relations</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>DSA &amp; Tools</h3>
+          <div class="tags">
+            <span class="tag">Arrays &amp; Strings</span>
+            <span class="tag">Linked Lists</span>
+            <span class="tag">Stacks &amp; Queues</span>
+            <span class="tag">Binary Search</span>
+            <span class="tag">Recursion</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">Postman</span>
+            <span class="tag">Axios</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">Live deployed apps and full-stack backend repositories.</p>
+      <div class="projects-grid">
+        <div class="card project-card">
+          <h3>SwiftBus — Bus Ticket Booking</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span><span class="tag">Bootstrap 5</span><span class="tag">JavaScript</span><span class="tag">Axios</span>
+          </div>
+          <p>Responsive CRUD bus booking app with live search, bus filtering, stats counters, toast notifications, and seamless offline/localStorage fallback.</p>
+          <div class="project-links">
+            <a href="https://smihraj65-tech.github.io/bus-booking-app/" target="_blank">Live Demo ↗</a>
+            <a href="https://github.com/smihraj65-tech/bus-booking-app" target="_blank">GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <h3>Full-Stack Blog App</h3>
+          <div class="tags">
+            <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Sequelize</span><span class="tag">MySQL</span>
+          </div>
+          <p>Full-stack blog creation system with clean MVC structure (controllers, models, routes, utils), MySQL persistence, and CORS-enabled REST APIs.</p>
+          <div class="project-links">
+            <a href="https://github.com/smihraj65-tech/blog-app" target="_blank">GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <h3>Expense Tracker</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span><span class="tag">Bootstrap 5</span><span class="tag">JavaScript</span>
+          </div>
+          <p>Clean, responsive web app to record and manage daily expenses directly in the browser, deployed live on GitHub Pages.</p>
+          <div class="project-links">
+            <a href="https://smihraj65-tech.github.io/Express-tracker/" target="_blank">Live Demo ↗</a>
+            <a href="https://github.com/smihraj65-tech/Express-tracker" target="_blank">GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <h3>Node.js Backend Modules</h3>
+          <div class="tags">
+            <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MVC</span>
+          </div>
+          <p>Modular backend practice covering routing, controllers, services, views, middleware, and utility helpers.</p>
+          <div class="project-links">
+            <a href="https://github.com/smihraj65-tech/sharpener-nodejs-tasks" target="_blank">GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <h2 class="section-title">Education &amp; Certifications</h2>
+      <p class="section-sub">Academic background and verified AI certifications.</p>
+      <div class="edu-grid">
+        <div class="card">
+          <h3>B.Tech — Computer Science</h3>
+          <p style="color: var(--muted); font-size: 0.92rem;">Baderia Global Institute of Management and Technology</p>
+          <p style="color: var(--accent); font-weight: 700; margin-top: 6px;">CGPA: 6.92</p>
+        </div>
+        <div class="card">
+          <h3>Schooling</h3>
+          <p style="color: var(--muted); font-size: 0.92rem;">Intermediate — Ram Swaroop Bharti Inter College (62%)</p>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-top: 6px;">High School — Ram Swaroop Bharti High School (75%)</p>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <p style="color: var(--muted); font-size: 0.92rem;">• Getting Started with AI — IBM SkillsBuild (June 2024)</p>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-top: 6px;">• AI Workshop Completion — NxtWave (Sept 2024)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="card" style="text-align: center; padding: 40px 24px;">
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-sub" style="margin-bottom: 22px;">Pratapgarh, Uttar Pradesh • Open to internships &amp; fresher software engineering roles.</p>
+        <div class="cta-row" style="justify-content: center;">
+          <a class="btn btn-outline" href="mailto:ershubhammishra23@gmail.com">ershubhammishra23@gmail.com</a>
+          <a class="btn btn-outline" href="tel:+916388687041">+91 6388687041</a>
+          <a class="btn btn-outline" href="https://github.com/smihraj65-tech" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    © 2026 Shubham Mishra • Built with HTML, CSS &amp; JavaScript •
+    <a href="https://github.com/smihraj65-tech" target="_blank">github.com/smihraj65-tech</a>
+  </footer>
+
+  <!-- Animated GitHub Profile Modal -->
+  <div id="ghModal" class="modal-backdrop" onclick="if(event.target===this) closeGhModal()">
+    <div class="gh-modal">
+      <button class="modal-close" type="button" onclick="closeGhModal()" aria-label="Close">&times;</button>
+      <div class="gh-header">
+        <div class="gh-avatar">SM</div>
+        <div>
+          <h3 style="font-size: 1.25rem; color: #f8fafc;">Shubham Mishra</h3>
+          <p style="font-size: 0.9rem; color: var(--secondary);">@smihraj65-tech</p>
+        </div>
+      </div>
+      <p style="font-size: 0.9rem; color: #d1fae5;">
+        Full-Stack Developer building web apps with JavaScript, Node.js, Express.js, MySQL, and Sequelize ORM.
+      </p>
+      <div class="gh-stats">
+        <div class="gh-stat"><strong>7</strong><span>Public Repos</span></div>
+        <div class="gh-stat"><strong>2</strong><span>Live Demos</span></div>
+        <div class="gh-stat"><strong>MVC</strong><span>Full-Stack</span></div>
+      </div>
+      <div class="tags" style="margin-bottom: 18px;">
+        <span class="tag">bus-booking-app (SwiftBus)</span>
+        <span class="tag">blog-app</span>
+        <span class="tag">Express-tracker</span>
+        <span class="tag">sharpener-nodejs-tasks</span>
+      </div>
+      <div class="cta-row" style="margin-top: 8px;">
+        <a class="btn btn-outline" href="https://github.com/smihraj65-tech" target="_blank" rel="noopener noreferrer" style="flex: 1; justify-content: center;">Open Full GitHub ↗</a>
+        <button class="btn btn-yellow" type="button" onclick="closeGhModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openGhModal() {
+      document.getElementById('ghModal').classList.add('open');
+    }
+    function closeGhModal() {
+      document.getElementById('ghModal').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeGhModal();
+    });
+    // Smooth cinematic slide-up + blur-fade role switcher
+    const roles = [
+      'Full-Stack Web Developer',
+      'Node.js & Express.js Builder',
+      'SQL & Sequelize Developer',
+      'DSA Problem Solver'
+    ];
+    let r = 0;
+    const typedEl = document.getElementById('typed-text');
+    setInterval(() => {
+      typedEl.classList.add('switching');
+      setTimeout(() => {
+        r = (r + 1) % roles.length;
+        typedEl.textContent = roles[r];
+        typedEl.classList.remove('switching');
+      }, 420);
+    }, 2800);
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Floating particles canvas
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.6,
+        dx: (Math.random() - 0.5) * 0.35,
+        dy: (Math.random() - 0.5) * 0.35
+      }));
+    }
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.38)';
+      particles.forEach(p => {
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+
+    // Smooth continuous scroll-driven crossfade between all 3 looping videos
+    const scene1 = document.getElementById('scene1');
+    const scene2 = document.getElementById('scene2');
+    const scene3 = document.getElementById('scene3');
+
+    function updateAnimeScene() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+      // Smooth overlapping crossfades (no abrupt jumps)
+      const clamp01 = v => Math.min(1, Math.max(0, v));
+      const fade1 = 1 - clamp01((p - 0.22) / 0.22);
+      const fade2In = clamp01((p - 0.22) / 0.22);
+      const fade2Out = 1 - clamp01((p - 0.58) / 0.22);
+      const fade2 = fade2In * fade2Out;
+      const fade3 = clamp01((p - 0.58) / 0.22);
+
+      scene1.style.opacity = fade1.toFixed(3);
+      scene2.style.opacity = fade2.toFixed(3);
+      scene3.style.opacity = fade3.toFixed(3);
+    }
+    window.addEventListener('scroll', updateAnimeScene, { passive: true });
+    updateAnimeScene();
+  </script>
+</body>
+</html>
