@@ -537,14 +537,18 @@
       .card {
         padding: 18px;
       }
+      .anime-stage {
+        background: linear-gradient(180deg, #0c3322 0%, #072116 42%, #132c1e 68%, #211a08 100%);
+      }
       .scene-layer {
         object-fit: contain;
         object-position: center center;
-        transform: scale(1.02);
-        background: #050f0a;
+        transform: scale(1.0);
+        background: transparent;
+        clip-path: inset(0 0 8% 0);
       }
       .scene-layer.active {
-        transform: scale(1.02);
+        transform: scale(1.0);
       }
       .gh-modal {
         padding: 20px;
